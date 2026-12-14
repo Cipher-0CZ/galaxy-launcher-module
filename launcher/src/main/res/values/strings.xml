@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GALAXY Launcher</string>
+
+    <!-- Home -->
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_all_apps">All apps</string>
+    <string name="pinned_empty">Nothing pinned yet. Open All apps, press and hold an app, then choose Pin to home.</string>
+    <string name="home_set_default">Use GALAXY as your home app</string>
+    <string name="home_set_default_hint">Optional. You confirm the change in a system screen.</string>
+
+    <!-- Drawer -->
+    <plurals name="search_hint">
+        <item quantity="one">Search %d app</item>
+        <item quantity="other">Search %d apps</item>
+    </plurals>
+    <string name="no_match">No apps match “%1$s”.</string>
+    <string name="no_apps">No launchable apps found.</string>
+    <string name="loading_apps">Loading apps…</string>
+
+    <!-- App row -->
+    <string name="a11y_open">Open %1$s</string>
+    <string name="a11y_options">Show options for %1$s</string>
+    <string name="tag_pinned">pinned</string>
+    <string name="tag_hidden">hidden</string>
+    <string name="menu_pin">Pin to home</string>
+    <string name="menu_unpin">Unpin</string>
+    <string name="menu_pin_full">Home is full (%1$d max)</string>
+    <string name="menu_hide">Hide</string>
+    <string name="menu_unhide">Unhide</string>
+    <string name="menu_app_info">App info</string>
+    <string name="toast_hidden">Hidden. To bring it back, turn on Show hidden apps in Settings.</string>
+    <string name="toast_cannot_open">Can’t open that app.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_keyboard">Open the keyboard in All apps</string>
+    <string name="settings_single_match">Open an app when only one matches</string>
+    <string name="settings_single_match_desc">Starts after two typed characters. Off by default so a typo never opens the wrong app.</string>
+    <string name="settings_show_hidden">Show hidden apps</string>
+    <plurals name="hidden_count">
+        <item quantity="one">%d app hidden</item>
+        <item quantity="other">%d apps hidden</item>
+    </plurals>
+    <string name="settings_default_home">Default home app</string>
+    <string name="settings_default_home_yes">GALAXY Launcher is your home app.</string>
+    <string name="settings_default_home_no">Not set. Tap to choose in a system screen.</string>
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_body">GALAXY Launcher declares no permissions and keeps its settings on this device only. It does not block notifications or other apps.</string>
+</resources>
