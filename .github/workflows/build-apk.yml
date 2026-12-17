@@ -1,0 +1,52 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Build debug APK
+        run: gradle :launcher:assembleDebug --stacktrace
+
+      - name: Rename APK
+        run: cp launcher/build/outputs/apk/debug/launcher-debug.apk galaxy-launcher.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: galaxy-launcher-apk
+          path: galaxy-launcher.apk
+
+      - name: Publish APK to Releases (public download)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest galaxy-launcher.apk --clobber
+          else
+            gh release create latest galaxy-launcher.apk \
+              --title "GALAXY Launcher (latest build)" \
+              --notes "Download galaxy-launcher.apk below and install it on your Android phone. This is a debug build, updated automatically on every push to main." \
+              --prerelease
+          fi
